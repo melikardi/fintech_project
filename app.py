@@ -251,6 +251,23 @@ def pagamentos(id_usuario):
             "status": p.status_pagamento
         } for p in pagamentos])
 
+# Nova rota para listar todas as contas
+@app.route('/api/contas')
+def api_contas():
+    contas = Conta.query.all()
+    resultado = []
+    for c in contas:
+        resultado.append({
+            'id_conta': c.id_conta,
+            'id_usuario': c.id_usuario,
+            'numero_conta': c.numero_conta,
+            'agencia': c.agencia,
+            'saldo': c.saldo,
+            'tipo_conta': c.tipo_conta,
+            'status_conta': c.status_conta
+        })
+    return jsonify(resultado)
+
 # ====== Páginas HTML ======
 
 @app.route('/')
